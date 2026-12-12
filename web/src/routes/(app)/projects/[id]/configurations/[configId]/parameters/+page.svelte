@@ -87,6 +87,15 @@
 		editValue = value;
 	}
 
+	async function copyValue(value: string) {
+		try {
+			await navigator.clipboard.writeText(value);
+			toastStore.showSuccess('Значение скопировано');
+		} catch {
+			toastStore.showError('Не удалось скопировать значение');
+		}
+	}
+
 	function cancelEdit() {
 		editKey = null;
 		editValue = '';
@@ -190,6 +199,14 @@
 									{/if}
 								</Button>
 							{/if}
+							<Button
+								variant="basic-secondary"
+								size="small-icon"
+								onclick={() => copyValue(param.value)}
+								aria-label="Скопировать значение"
+							>
+								<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+							</Button>
 							<Button variant="basic-secondary" size="small-icon" onclick={() => startEdit(param.key, param.value)} aria-label="Редактировать">
 								<svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
 							</Button>
